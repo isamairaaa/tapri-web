@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu &amp; order | Hangout Spot</title>
+  <meta name="description" content="Every item at The Tapri and Safal Store with its price. Filter the menu, set a budget and send or copy your order.">
+  <meta name="theme-color" content="#16130f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Menu & order | Hangout Spot">
+  <meta property="og:description" content="Every item at The Tapri and Safal Store with its price.">
+  <meta property="og:image" content="tapri.jpeg">
+  <link rel="icon" href="data:,">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&family=Mukta:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="navbar navbar-expand-md" data-bs-theme="dark" aria-label="Main">
+      <div class="container">
+        <a class="navbar-brand wordmark" href="index.html" data-shop="name">Hangout Spot</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" aria-current="page" href="menu.html">Menu &amp; order <span class="cart-count d-none">0</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About us</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <header class="page-head band-night">
+      <div class="container">
+        <p id="statusBanner" class="status-banner" aria-live="polite">Checking opening hours…</p>
+        <h1>Menu &amp; order</h1>
+        <p class="lede">Add items to your tray, keep an eye on your budget, then send or copy the order before you walk over. Pay at the counter by cash or UPI.</p>
+      </div>
+    </header>
+
+    <section class="section" aria-label="Menu and tray">
+      <div class="container">
+        <div class="row gx-4 gy-5 gx-lg-5">
+          <div class="col-lg-8">
+            <div class="menu-tools">
+              <div>
+                <label for="menuSearch" class="form-label">Search</label>
+                <input id="menuSearch" type="search" class="form-control" placeholder="Chai, Maggi, milk" autocomplete="off">
+              </div>
+              <div>
+                <label for="priceFilter" class="form-label">Price</label>
+                <select id="priceFilter" class="form-select">
+                  <option value="0">Any price</option>
+                  <option value="20">₹20 and under</option>
+                  <option value="50">₹50 and under</option>
+                  <option value="100">₹100 and under</option>
+                </select>
+              </div>
+            </div>
+            <div id="categoryFilters" class="chip-row" role="group" aria-label="Filter by category"></div>
+            <div id="menuGrid"></div>
+            <p id="menuEmpty" class="d-none mt-3">Nothing matches that. Try another word, or <a href="contact.html#request">ask the shop to stock it</a>.</p>
+          </div>
+
+          <aside class="col-lg-4" id="tray" aria-labelledby="tray-title">
+            <div class="tray-panel">
+              <h2 id="tray-title">Your tray</h2>
+              <label for="budget" class="form-label">Budget (₹)</label>
+              <input id="budget" type="number" class="form-control" value="100" min="0" step="10" inputmode="numeric">
+              <div class="progress mt-3" role="progressbar" aria-label="Share of budget used"><div id="budgetBar" class="progress-bar bg-success" style="width:0%"></div></div>
+              <p id="budgetMsg" aria-live="polite"></p>
+
+              <div id="cartItems"></div>
+              <div class="tray-total"><span>Total</span><span id="cartTotal">₹0</span></div>
+
+              <div class="row g-2">
+                <div class="col-6"><label for="orderName" class="form-label">Your name</label><input id="orderName" class="form-control" placeholder="Optional" autocomplete="given-name"></div>
+                <div class="col-6"><label for="pickupTime" class="form-label">Pickup time</label><input id="pickupTime" type="time" class="form-control"></div>
+              </div>
+
+              <div class="tray-actions">
+                <a id="waOrderBtn" class="btn btn-wa needs-whatsapp disabled" href="#" target="_blank" rel="noopener" aria-disabled="true">Send order on WhatsApp</a>
+                <button type="button" id="copyOrderBtn" class="btn btn-quiet" disabled>Copy order text</button>
+                <button type="button" id="clearCart" class="btn-text">Clear tray</button>
+              </div>
+              <p class="tray-note">Pay at the counter by cash or UPI when you pick up.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <a href="#tray" class="btn btn-tapri mobile-cart-btn d-lg-none">View tray <span class="cart-count d-none">0</span></a>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-name" data-shop="name">Hangout Spot</p>
+          <p data-shop="location">Near the hostel premises, University Campus</p>
+          <p>Pay at the counter by cash or UPI.</p>
+        </div>
+        <div>
+          <p class="footer-title">Pages</p>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu &amp; order</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">Reach us</p>
+          <ul>
+            <li class="needs-whatsapp"><a data-whatsapp-link target="_blank" rel="noopener">WhatsApp</a></li>
+            <li class="needs-phone"><a data-phone-link></a></li>
+            <li><a href="contact.html#request">Request an item</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-legal">© <span data-year-now></span> <span data-shop="name">Hangout Spot</span>. Website made as a student web development project.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

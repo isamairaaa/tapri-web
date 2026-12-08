@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Hangout Spot</title>
+  <meta name="description" content="Find The Tapri and Safal Store from Gate No. 1, check the opening hours, or ask the shop to stock an item.">
+  <meta name="theme-color" content="#16130f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact | Hangout Spot">
+  <meta property="og:description" content="Find us, check the hours, or request an item.">
+  <meta property="og:image" content="tapri.jpeg">
+  <link rel="icon" href="data:,">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&family=Mukta:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="navbar navbar-expand-md" data-bs-theme="dark" aria-label="Main">
+      <div class="container">
+        <a class="navbar-brand wordmark" href="index.html" data-shop="name">Hangout Spot</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="menu.html">Menu &amp; order <span class="cart-count d-none">0</span></a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About us</a></li>
+            <li class="nav-item"><a class="nav-link" aria-current="page" href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <header class="page-head band-night">
+      <div class="container">
+        <p id="statusBanner" class="status-banner" aria-live="polite">Checking opening hours…</p>
+        <h1>Find us and get in touch</h1>
+        <p class="lede">Walk over from Gate No. 1, check when the counters are open, or tell the shop what you would like it to stock.</p>
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="find-title">
+      <div class="container">
+        <div class="find-grid">
+          <figure class="map-figure">
+            <picture>
+              <source srcset="campus-map.webp" type="image/webp">
+              <img src="campus-map.png" width="1212" height="1298"
+                   alt="Campus map: from Gate No. 1 the main road runs down past the Boys Hostel on the left, with Safal Store and then The Tapri on the right, and the basketball court beyond the turn">
+            </picture>
+          </figure>
+          <div>
+            <h2 id="find-title" class="mb-3">How to find us</h2>
+            <p class="meta" data-shop="location">Near the hostel premises, University Campus</p>
+            <ol class="directions">
+              <li>Come in through Gate No. 1 and follow the main road.</li>
+              <li>Safal Store is the first building on your right, opposite the Boys Hostel.</li>
+              <li>The Tapri is right after it, before the road turns towards the basketball court.</li>
+            </ol>
+
+            <div class="panel mt-4">
+              <h3>Opening hours</h3>
+              <table class="hours"><tbody class="hours-table"></tbody></table>
+              <p class="meta mt-3 mb-0">Exam days: open till 1 AM</p>
+            </div>
+
+            <div class="mt-4">
+              <h3 class="h5">Talk to the shop</h3>
+              <a data-whatsapp-link class="btn btn-wa needs-whatsapp mb-2" target="_blank" rel="noopener">Chat on WhatsApp</a>
+              <p class="needs-phone mb-2">Phone: <a data-phone-link></a></p>
+              <p class="mb-0">Or just come to the counter. Bhaiya is always happy to chat.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="request" class="section" aria-labelledby="request-title">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="section-head">
+              <h2 id="request-title">Request an item or leave feedback</h2>
+              <p>Cannot find something, or want a new snack on the menu? Tell the shop here. Fields marked * are required.</p>
+            </div>
+            <form id="requestForm" class="panel" novalidate>
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label for="rName" class="form-label">Your name *</label>
+                  <input id="rName" name="name" class="form-control" required autocomplete="name">
+                  <div class="invalid-feedback">Please enter your name.</div>
+                </div>
+                <div class="col-sm-6">
+                  <label for="rContact" class="form-label">Phone or email (optional)</label>
+                  <input id="rContact" name="contact" class="form-control" autocomplete="email">
+                </div>
+                <div class="col-12">
+                  <label for="rType" class="form-label">This is a *</label>
+                  <select id="rType" name="type" class="form-select" required>
+                    <option value="">Choose one</option>
+                    <option>Request for a new item</option>
+                    <option>Feedback or suggestion</option>
+                    <option>Bulk order (event or club)</option>
+                  </select>
+                  <div class="invalid-feedback">Please choose what kind of message this is.</div>
+                </div>
+                <div class="col-12">
+                  <label for="rMsg" class="form-label">Message *</label>
+                  <textarea id="rMsg" name="message" rows="4" class="form-control" required minlength="5" placeholder="Please stock cold coffee cans and highlighters"></textarea>
+                  <div class="invalid-feedback">Please write at least five characters.</div>
+                </div>
+                <div class="col-12"><button type="submit" class="btn btn-tapri">Send message</button></div>
+              </div>
+            </form>
+            <div id="formResult" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-name" data-shop="name">Hangout Spot</p>
+          <p data-shop="location">Near the hostel premises, University Campus</p>
+          <p>Pay at the counter by cash or UPI.</p>
+        </div>
+        <div>
+          <p class="footer-title">Pages</p>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu &amp; order</a></li>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">Reach us</p>
+          <ul>
+            <li class="needs-whatsapp"><a data-whatsapp-link target="_blank" rel="noopener">WhatsApp</a></li>
+            <li class="needs-phone"><a data-phone-link></a></li>
+            <li><a href="contact.html#request">Request an item</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-legal">© <span data-year-now></span> <span data-shop="name">Hangout Spot</span>. Website made as a student web development project.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
